@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slime Character — Interactive Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Slime Character — Interactive Game Demonstration</h1>
+  <p>Game-ready sprite strips (256&times;256 frames, RGBA, transparent) driven by a real
+     animation state machine. Moves with squash &amp; stretch, no placeholder graphics.</p>
+</header>
+<main>
+  <canvas id="game" width="960" height="540"></canvas>
+  <section class="help">
+    <span><b>A/D</b> or <b>&larr;/&rarr;</b> move</span>
+    <span><b>Space</b> jump</span>
+    <span><b>Shift</b> dash</span>
+    <span><b>H</b> hurt</span>
+    <span><b>R</b> reset</span>
+    <span><b>P</b> pause</span>
+  </section>
+  <section class="statebar">
+    State: <b id="state">idle</b> &nbsp;|&nbsp; Frame: <b id="frame">0</b>
+    &nbsp;|&nbsp; Facing: <b id="facing">right</b>
+  </section>
+  <section class="preview">
+    <h2>Animation preview panel — inspect each animation</h2>
+    <div id="animButtons"></div>
+    <label><input type="checkbox" id="loopChk" checked> loop preview</label>
+    <button id="stopPreview">back to game</button>
+  </section>
+</main>
+<footer>Vanilla HTML5 Canvas · runs fully offline · assets: exported 256px sprite strips</footer>
+<script src="game.js"></script>
+</body>
+</html>

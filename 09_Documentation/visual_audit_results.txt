@@ -1,0 +1,8 @@
+PASS | resemblance: IoU within reference's visible extent > 0.70 | IoU=0.86 over bottom 88/112 rows (ref bottom-truncated; final is intentionally taller - documented proportion improvement)
+PASS | eye rendering matches rig prediction (max err <= 2px) | max 0.58px
+PASS | silhouette smoothness: max |d2w| < 0.04 (body region) | max 0.012
+PASS | animation smoothness: max adjacent centroid jump <= 14px | {"idle": 0.1, "move": 3.2, "jump": 1.4, "airborne": 0.8, "land": 1.7, "hurt": 1.8, "death": 2.8, "dash": 7.8}
+PASS | squash-stretch: width/height anti-correlated (r < -0.5) | {"move": -0.98, "jump": -0.98, "land": -0.99, "dash": -0.99}
+PASS | eyes readable at 64px | 116 white px
+PASS | eyes readable at 32px | 16 white px
+PASS | highlight placement stable in idle | std [0.73, 1.4] over 8 frames

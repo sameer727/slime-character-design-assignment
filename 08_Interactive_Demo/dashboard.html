@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slime Character — Project Showcase</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<nav id="topnav">
+  <span class="brand">SLIME<span>·</span>CHARACTER</span>
+  <a href="#design">Character Design</a>
+  <a href="#gallery">Animation Gallery</a>
+  <a href="#playground">Playground</a>
+  <a href="#explorer">Asset Explorer</a>
+  <a href="#docs">Docs &amp; Showcase</a>
+</nav>
+
+<header class="hero">
+  <canvas id="heroCanvas" width="300" height="300"></canvas>
+  <div class="heroText">
+    <h1>Slime Character</h1>
+    <p>Design refinement &amp; game-ready sprite animation</p>
+    <p class="meta">66 frames · 8 animations · 256/128/64 px · RGBA · atlas + JSON · interactive demo</p>
+  </div>
+</header>
+
+<!-- ============================ CHARACTER DESIGN ============================ -->
+<section id="design">
+  <h2><span>01</span> Character Design</h2>
+
+  <div class="cards">
+    <figure class="card check">
+      <img src="../02_Character_Design/reference_crop.png" alt="Original reference">
+      <figcaption><b>Original reference</b><br>flat dark dome, slanted white eyes</figcaption>
+    </figure>
+    <figure class="card check">
+      <img src="../02_Character_Design/concept_a.png" alt="Concept A">
+      <figcaption><b>Concept A — Minimal Dark</b><br>closest to original, flat shading</figcaption>
+    </figure>
+    <figure class="card check selected">
+      <img src="../02_Character_Design/concept_b.png" alt="Concept B">
+      <figcaption><b>Concept B — Glossy Shadow</b> ✦ selected<br>gel highlights + rim light</figcaption>
+    </figure>
+    <figure class="card check">
+      <img src="../02_Character_Design/concept_c.png" alt="Concept C">
+      <figcaption><b>Concept C — Expressive</b><br>larger eyes, more organic</figcaption>
+    </figure>
+  </div>
+
+  <div class="cards two">
+    <figure class="card check">
+      <img src="../02_Character_Design/before_after.png" alt="Before / after">
+      <figcaption><b>Before → After</b> — silhouette, shading and eye balance refined; identity preserved</figcaption>
+    </figure>
+    <figure class="card check">
+      <img src="../02_Character_Design/colour_palette.png" alt="Colour palette">
+      <figcaption><b>Colour palette</b> — 4-tone dark family, one system across all 66 frames</figcaption>
+    </figure>
+  </div>
+
+  <div class="panel">
+    <h3>Design decisions (one-line reasons)</h3>
+    <ul class="decisions">
+      <li><b>Smoothed silhouette</b> — easier to recognise at small sizes and cleaner to squash.</li>
+      <li><b>Resting proportions 1.68 → 1.34 w:h</b> — readable room for vertical squash-and-stretch.</li>
+      <li><b>4-tone gel shading</b> — communicates a soft gooey surface; flat tones never flicker between frames.</li>
+      <li><b>Glossy highlight + soft rim light</b> — reads as wet slime without changing the dark identity.</li>
+      <li><b>Balanced eye sizes</b> — original eyes were uneven; balance keeps identity but reads at 32&nbsp;px.</li>
+      <li><b>Eyes centred</b> — clean horizontal flipping in-engine without a lopsided look.</li>
+      <li><b>Preserved slanted eye angle &amp; spacing</b> — maintains the original determined personality.</li>
+      <li><b>Two faint inner bubbles</b> — subtle gel detail; silhouette stays dominant.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ ANIMATION GALLERY ============================ -->
+<section id="gallery">
+  <h2><span>02</span> Animation Gallery</h2>
+  <p class="sectionnote">Every player below drives the actual exported sprite strips. Adjust speed, step frame-by-frame, switch resolution (the real 64/128/256 px files) and background.</p>
+  <div id="galleryGrid" class="cards gallery"></div>
+</section>
+
+<!-- ============================ PLAYGROUND ============================ -->
+<section id="playground">
+  <h2><span>03</span> Interactive Playground</h2>
+  <p class="sectionnote">The sprites driven by real physics — gravity, ground collision, animation state transitions, horizontal flipping. This is the game-readiness proof.</p>
+  <div class="playwrap">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div class="statebar">
+      State: <b id="state">idle</b> · Frame: <b id="frame">0</b> · Facing: <b id="facing">right</b> ·
+      FPS: <b id="fps">–</b>
+    </div>
+    <div class="help">
+      <span><b>A/D</b> or <b>←/→</b> move</span><span><b>Space</b> jump</span>
+      <span><b>Shift</b> dash</span><span><b>H</b> hurt</span><span><b>K</b> death</span>
+      <span><b>R</b> reset</span><span><b>P</b> pause</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ASSET EXPLORER ============================ -->
+<section id="explorer">
+  <h2><span>04</span> Sprite Asset Explorer</h2>
+  <p class="sectionnote">All strips are the exact files shipped in <code>03_Sprite_Strips/</code>. Downloads are the real assets.</p>
+  <div id="explorerStrips"></div>
+
+  <div class="panel">
+    <h3>Combined sprite atlas — 4096 × 2048, 16 × 8 cells, transparent</h3>
+    <div class="atlaswrap check"><img id="atlasImg" src="../05_Sprite_Atlas/slime_atlas.png" alt="atlas"></div>
+    <p class="small">Metadata: <a href="../05_Sprite_Atlas/slime_atlas.json" target="_blank">slime_atlas.json</a>
+       — coordinates validated against the exported image (see QA report).</p>
+  </div>
+
+  <div class="panel">
+    <h3>Individual animation frames (256 × 256, <span id="frameTotal">66</span> total)</h3>
+    <div id="animTabs" class="tabs"></div>
+    <div id="frameGrid" class="framegrid check"></div>
+  </div>
+</section>
+
+<!-- ============================ DOCS & SHOWCASE ============================ -->
+<section id="docs">
+  <h2><span>05</span> Documentation &amp; Showcase</h2>
+  <div class="cards two">
+    <figure class="card">
+      <video id="showcase" src="../06_Animated_Previews/animation_showcase.mp4" controls preload="metadata"></video>
+      <figcaption><b>Animation showcase video</b> — 33 s, before/after, every animation, strips, readability</figcaption>
+    </figure>
+    <div class="card doclist">
+      <h3>Downloads &amp; documents</h3>
+      <ul>
+        <li>🎬 <a href="../06_Animated_Previews/animation_showcase.mp4" download>Showcase video (MP4)</a></li>
+        <li>📄 <a href="../09_Documentation/Character_Comparison.pdf" target="_blank">Character comparison (PDF)</a></li>
+        <li>📄 <a href="../09_Documentation/Design_Rationale.pdf" target="_blank">Design rationale (PDF)</a></li>
+        <li>📄 <a href="../09_Documentation/Animation_Guide.pdf" target="_blank">Animation guide (PDF)</a></li>
+        <li>📋 <a href="../09_Documentation/QA_Report.md" target="_blank">QA report (123/123 checks)</a></li>
+        <li>📋 <a href="../09_Documentation/visual_audit_results.txt" target="_blank">Visual audit results (8/8 checks)</a></li>
+        <li>📖 <a href="../README.md" target="_blank">README</a></li>
+        <li>🗂 <a href="../05_Sprite_Atlas/slime_atlas.json" target="_blank">Atlas JSON metadata</a></li>
+        <li>🧰 <a href="../07_Editable_Source/slime_rig.py" download>Editable character rig (Python)</a></li>
+        <li>📦 <a href="../Sameer_Kumar_Slime_Character_Assignment.zip" download>Complete project ZIP</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Slime Character Assignment · 66 frames · 8 animations · dark charcoal identity preserved ·
+  all assets generated programmatically from a parametric rig
+</footer>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

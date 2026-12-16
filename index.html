@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slime Character — Design &amp; Game-Ready Sprite Animation</title>
+<style>
+  :root { --bg:#0d0f15; --panel:#1a1d27; --line:#2a2f3d; --fg:#e2e6ee; --dim:#98a0b3; --acc:#7aa2f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Segoe UI",system-ui,sans-serif;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  main { max-width:760px; width:92%; text-align:center; padding:60px 0 40px; }
+  canvas { filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+  h1 { font-size:40px; margin:10px 0 4px; letter-spacing:.5px; }
+  .sub { color:var(--dim); font-size:17px; margin:0 0 6px; }
+  .meta { color:#9ecbff; font-size:13px; margin:0 0 34px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  a.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+           padding:22px 18px; color:var(--fg); text-decoration:none; transition:transform .18s, border-color .18s; }
+  a.card:hover { transform:translateY(-3px); border-color:var(--acc); }
+  a.card b { display:block; font-size:16px; margin-bottom:6px; }
+  a.card span { color:var(--dim); font-size:13px; }
+  footer { color:#565d6f; font-size:12px; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="hero" width="220" height="220"></canvas>
+  <h1>Slime Character</h1>
+  <p class="sub">Design refinement &amp; game-ready sprite animation</p>
+  <p class="meta">66 frames · 8 animations · 256/128/64 px · RGBA · atlas + JSON · interactive demo</p>
+  <div class="grid">
+    <a class="card" href="08_Interactive_Demo/dashboard.html"><b>▶ Preview Dashboard</b><span>Full showcase: design, animation gallery, playground, asset explorer, docs</span></a>
+    <a class="card" href="08_Interactive_Demo/index.html"><b>🎮 Playable Demo</b><span>Platformer proof: squash &amp; stretch, dash, hurt, state machine</span></a>
+    <a class="card" href="02_Character_Design/character_sheet.png"><b>🎨 Comparison Sheet</b><span>Original vs refined concepts, palette, poses</span></a>
+    <a class="card" href="09_Documentation/Design_Rationale.pdf"><b>📄 Design Rationale</b><span>Every significant change, with one-line reasons (PDF)</span></a>
+    <a class="card" href="09_Documentation/QA_Report.md"><b>📋 QA Report</b><span>123/123 automated checks + visual audit</span></a>
+    <a class="card" href="Sameer_Kumar_Slime_Character_Assignment.zip"><b>📦 Complete ZIP</b><span>The full organized project archive</span></a>
+  </div>
+</main>
+<footer>Generated programmatically from a parametric character rig · dark charcoal identity preserved from the original reference</footer>
+<script>
+const img=new Image(); img.src="03_Sprite_Strips/256px/slime_idle.png";
+const c=document.getElementById("hero").getContext("2d"); let t=0, last=0;
+setInterval(()=>{ const now=performance.now(); const dt=Math.min(.05,(now-last)/1000)||.016; last=now; t+=dt;
+  if(!img.complete) return;
+  c.clearRect(0,0,220,220);
+  c.drawImage(img, (Math.floor(t*8)%8)*256, 0, 256, 256, 0, 0, 220, 220);
+}, 33);
+</script>
+</body>
+</html>

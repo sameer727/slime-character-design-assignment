@@ -1,0 +1,28 @@
+:root { --bg:#14161d; --panel:#1c1f29; --fg:#dfe3ec; --dim:#9aa1b2; --acc:#7aa2f7; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font-family:"Segoe UI", system-ui, sans-serif; display:flex;
+       flex-direction:column; align-items:center; min-height:100vh; }
+header { text-align:center; padding:18px 24px 6px; }
+header h1 { font-size:22px; margin:0 0 6px; }
+header p { color:var(--dim); font-size:13px; margin:0; max-width:760px; }
+main { width:960px; max-width:96vw; }
+canvas { display:block; width:100%; background:#101218; border:1px solid #2a2f3d;
+         border-radius:8px; margin-top:14px; }
+.help { display:flex; gap:18px; flex-wrap:wrap; justify-content:center;
+        margin:10px 0 4px; color:var(--dim); font-size:13px; }
+.help b { color:var(--acc); }
+.statebar { background:var(--panel); border:1px solid #2a2f3d; border-radius:6px;
+            padding:8px 14px; font-size:14px; margin:6px 0; }
+.preview { background:var(--panel); border:1px solid #2a2f3d; border-radius:8px;
+           padding:12px 16px; margin:10px 0 30px; }
+.preview h2 { font-size:15px; margin:0 0 10px; color:var(--dim); font-weight:600; }
+#animButtons { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+#animButtons button { background:#232838; color:var(--fg); border:1px solid #333a4d;
+    border-radius:6px; padding:7px 14px; cursor:pointer; font-size:13px; }
+#animButtons button:hover { border-color:var(--acc); }
+#animButtons button.active { background:var(--acc); color:#10121a; font-weight:600; }
+.preview label { color:var(--dim); font-size:13px; margin-right:14px; }
+#stopPreview { background:transparent; color:var(--dim); border:1px solid #333a4d;
+    border-radius:6px; padding:6px 12px; cursor:pointer; font-size:13px; }
+footer { color:#565d6f; font-size:12px; padding:10px 0 24px; }
